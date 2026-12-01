@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BTech Projectwala — Software Project Development | Your Project Partner</title>
+<meta name="description" content="BTech Projectwala — Mini Projects, Final Year Projects & Custom Software Solutions across all domains. Source code, setup support, testing & technical walkthrough. Call / WhatsApp +91 7263962545." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   BTech Projectwala — Landing Page
+   Navy #12264B · Amber #F0A500 · White
+   ============================================================ */
+:root{
+  --navy:#12264B;
+  --navy-2:#0B1830;
+  --navy-3:#1B3563;
+  --amber:#F0A500;
+  --amber-2:#FFC64D;
+  --amber-soft:#FFF6E3;
+  --white:#FFFFFF;
+  --bg:#F7F9FC;
+  --line:#E4EAF3;
+  --text:#33415C;
+  --muted:#6B7A96;
+  --radius:18px;
+  --shadow-sm:0 4px 16px rgba(18,38,75,.06);
+  --shadow-md:0 14px 40px rgba(18,38,75,.10);
+  --shadow-lg:0 28px 70px rgba(18,38,75,.18);
+  --header-h:76px;
+  --maxw:1200px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--text);
+  background:var(--white);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:var(--amber);color:var(--navy)}
+
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{position:relative;scroll-margin-top:var(--header-h)}
+
+/* ---------- Typography ---------- */
+.display{
+  font-family:'Anton',Impact,sans-serif;
+  font-weight:400;
+  line-height:.94;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  color:var(--navy);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--amber);
+}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--amber)}
+.eyebrow.on-dark{color:var(--amber-2)}
+.sec-title{font-size:clamp(1.9rem,4.2vw,3.1rem);margin:.4rem 0 .1rem}
+.sec-sub{color:var(--muted);max-width:640px;font-size:1.02rem;margin-top:.6rem}
+.on-dark .sec-title,.sec-head.on-dark .sec-title{color:var(--white)}
+.sec-head.on-dark .sec-sub{color:#B9C6DE}
+
+/* ---------- Buttons ---------- */
+.btn{
+  --bh:52px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:var(--bh);padding:0 26px;border-radius:999px;
+  font-weight:800;font-size:.97rem;letter-spacing:.01em;
+  transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s,background .25s,color .25s,border-color .25s;
+  white-space:nowrap;position:relative;overflow:hidden;
+}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-primary{background:var(--amber);color:var(--navy);box-shadow:0 10px 26px rgba(240,165,0,.34)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(240,165,0,.44);background:var(--amber-2)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(18,38,75,.24)}
+.btn-navy:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(18,38,75,.34);background:var(--navy-3)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.34)}
+.btn-ghost:hover{transform:translateY(-3px);background:#fff;color:var(--navy);border-color:#fff}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-outline:hover{transform:translateY(-3px);border-color:var(--amber);color:var(--navy);box-shadow:var(--shadow-sm)}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{
+  position:fixed;inset:0 0 auto 0;z-index:100;height:var(--header-h);
+  display:flex;align-items:center;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:box-shadow .3s,border-color .3s,background .3s;
+}
+.header.scrolled{box-shadow:0 6px 26px rgba(18,38,75,.09);border-color:var(--line);background:rgba(255,255,255,.95)}
+.header .container{display:flex;align-items:center;justify-content:space-between;gap:18px}
+
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .logo{width:44px;height:48px;flex:none;filter:drop-shadow(0 4px 10px rgba(240,165,0,.3))}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{font-size:1.18rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;white-space:nowrap}
+.brand-name em{font-style:normal;color:var(--amber)}
+.brand-tag{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{
+  position:relative;padding:9px 14px;border-radius:999px;
+  font-size:.92rem;font-weight:600;color:var(--text);
+  transition:color .2s,background .2s;
+}
+.nav a::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2.5px;border-radius:3px;
+  background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.nav a:hover{color:var(--navy)}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.nav a.active{color:var(--navy);font-weight:800}
+
+.header-cta{display:flex;align-items:center;gap:10px}
+.header-cta .btn{--bh:44px;padding:0 20px;font-size:.9rem}
+.burger{
+  display:none;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#fff;
+}
+.burger span{display:block;width:20px;height:2.4px;border-radius:3px;background:var(--navy);transition:transform .3s,opacity .25s}
+.burger.open span:nth-child(1){transform:translateY(7.4px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.4px) rotate(-45deg)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding:calc(var(--header-h) + 56px) 0 70px;
+  background:
+    radial-gradient(900px 520px at 88% 8%, rgba(240,165,0,.13), transparent 62%),
+    radial-gradient(700px 500px at 4% 92%, rgba(18,38,75,.09), transparent 60%),
+    linear-gradient(180deg,#FFFFFF 0%,#F7F9FC 100%);
+  overflow:hidden;
+}
+.circuit{position:absolute;pointer-events:none;opacity:.5}
+.circuit.top-right{top:64px;right:-40px;width:min(460px,44vw)}
+.circuit.bottom-left{bottom:-30px;left:-60px;width:min(420px,42vw);opacity:.36}
+.hero .container{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center}
+
+.tagline{
+  display:inline-flex;align-items:center;gap:10px;
+  font-style:italic;font-weight:800;color:var(--amber);
+  font-size:clamp(.95rem,1.7vw,1.14rem);margin-bottom:18px;
+}
+.tagline .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.45}}
+
+.hero h1{
+  font-size:clamp(2.7rem,7.4vw,5.5rem);
+  margin-bottom:20px;
+}
+.hero h1 .line2{display:block;position:relative}
+.hero h1 .accent{
+  color:var(--amber);
+  -webkit-text-stroke:0;
+}
+.divider-code{
+  display:flex;align-items:center;gap:16px;margin:6px 0 22px;max-width:460px;
+}
+.divider-code .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--amber),rgba(240,165,0,.15))}
+.divider-code .rule:first-child{background:linear-gradient(90deg,rgba(240,165,0,.15),var(--amber))}
+.divider-code .code-tag{
+  font-weight:900;color:var(--navy);font-size:1.3rem;letter-spacing:.06em;
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;max-width:600px}
+.chip{
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:9px 17px;font-size:.9rem;font-weight:700;color:var(--navy);
+  box-shadow:var(--shadow-sm);transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.chip:hover{transform:translateY(-3px);border-color:var(--amber);box-shadow:0 12px 26px rgba(240,165,0,.18)}
+.chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:9px;vertical-align:middle}
+
+.hero-audience{
+  font-size:1.03rem;color:var(--muted);max-width:520px;margin-bottom:28px;font-weight:500;
+}
+.hero-audience strong{color:var(--navy);font-weight:800}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;padding-top:26px;border-top:1.5px dashed var(--line)}
+.hero-meta div{display:flex;flex-direction:column}
+.hero-meta .n{font-family:'Anton',sans-serif;font-size:1.6rem;color:var(--navy);line-height:1}
+.hero-meta .l{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* ---------- Laptop mockup ---------- */
+.visual{position:relative;perspective:1400px}
+.laptop{
+  position:relative;width:100%;max-width:560px;margin-inline:auto;
+  transform:rotateY(-9deg) rotateX(4deg);
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.2,.8,.3,1);
+  animation:float 6s ease-in-out infinite;
+}
+.visual:hover .laptop{transform:rotateY(-3deg) rotateX(1deg) translateY(-6px)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+
+.screen{
+  background:#0B1424;border:9px solid #16233A;border-radius:16px 16px 6px 6px;
+  box-shadow:var(--shadow-lg),0 0 0 2px rgba(255,255,255,.5) inset;
+  overflow:hidden;position:relative;
+}
+.screen-bar{
+  display:flex;align-items:center;gap:7px;padding:11px 14px;
+  background:#111C30;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.screen-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.screen-bar i:nth-child(1){background:#FF5F57}
+.screen-bar i:nth-child(2){background:#FEBC2E}
+.screen-bar i:nth-child(3){background:#28C840}
+.screen-bar span{
+  margin-left:8px;font-size:.72rem;color:#7C8DB0;font-weight:600;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.code{
+  padding:16px 16px 22px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:clamp(.68rem,1.4vw,.84rem);line-height:1.85;
+  background:linear-gradient(180deg,#0B1424,#0E1A2E);
+  min-height:270px;
+}
+.code .ln{display:flex;gap:14px;white-space:nowrap;overflow:hidden}
+.code .ln b{color:#3E4E69;font-weight:400;user-select:none;min-width:16px;text-align:right}
+.k{color:#C792EA}.s{color:#C3E88D}.f{color:#82AAFF}.c{color:#5B6B8C;font-style:italic}
+.v{color:#FFCB6B}.p{color:#89DDFF}.t{color:#F78C6C}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--amber);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+.laptop-base{
+  height:16px;width:112%;margin-left:-6%;
+  background:linear-gradient(180deg,#D7DEE9,#A9B5C7);
+  border-radius:0 0 14px 14px;
+  box-shadow:0 16px 34px rgba(18,38,75,.24);
+  position:relative;
+}
+.laptop-base::after{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:86px;height:6px;border-radius:0 0 8px 8px;background:#8E9BB0;
+}
+.badge-float{
+  position:absolute;background:#fff;border-radius:16px;padding:12px 16px;
+  box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:.84rem;color:var(--navy);border:1.5px solid var(--line);
+}
+.badge-float .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber)}
+.badge-float.b1{top:-22px;left:-14px;animation:float 5s ease-in-out infinite .4s}
+.badge-float.b2{bottom:34px;right:-16px;animation:float 5.6s ease-in-out infinite .9s}
+.badge-float .ic svg{width:18px;height:18px}
+
+/* ============================================================
+   DOMAINS
+   ============================================================ */
+.domains{padding:84px 0;background:var(--white)}
+.sec-head{max-width:760px;margin-bottom:44px}
+.grid-domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.d-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s,border-color .3s;
+}
+.d-card::before{
+  content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--amber);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s;
+}
+.d-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md);border-color:transparent}
+.d-card:hover::before{transform:scaleX(1)}
+.d-ic{
+  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+  background:var(--amber-soft);color:var(--navy);margin-bottom:16px;
+  transition:background .3s,color .3s,transform .3s;
+}
+.d-card:hover .d-ic{background:var(--navy);color:#fff;transform:rotate(-6deg) scale(1.05)}
+.d-ic svg{width:26px;height:26px}
+.d-card h3{font-size:1rem;font-weight:800;color:var(--navy);line-height:1.35}
+.d-card p{font-size:.83rem;color:var(--muted);margin-top:6px}
+.d-num{
+  position:absolute;top:16px;right:18px;font-family:'Anton',sans-serif;
+  font-size:1.5rem;color:#EDF1F7;transition:color .3s;
+}
+.d-card:hover .d-num{color:var(--amber-soft)}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services{padding:84px 0;background:var(--bg);border-block:1px solid var(--line)}
+.grid-services{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.s-card{
+  display:flex;gap:16px;align-items:flex-start;
+  background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:22px;transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.s-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--amber)}
+.s-num{
+  flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--navy);color:var(--amber);font-family:'Anton',sans-serif;font-size:1.15rem;
+  transition:background .3s,color .3s;
+}
+.s-card:hover .s-num{background:var(--amber);color:var(--navy)}
+.s-card h3{font-size:1.01rem;font-weight:800;color:var(--navy);line-height:1.4}
+.s-card p{font-size:.87rem;color:var(--muted);margin-top:5px}
+
+/* ============================================================
+   WHAT WE PROVIDE  (navy)
+   ============================================================ */
+.provide{
+  padding:88px 0;background:
+   radial-gradient(700px 400px at 12% 10%, rgba(240,165,0,.14), transparent 60%),
+   linear-gradient(140deg,var(--navy) 0%,var(--navy-2) 100%);
+  color:#fff;overflow:hidden;
+}
+.provide .circuit{opacity:.3}
+.provide .circuit.p-top{top:0;right:-30px;width:min(420px,40vw)}
+.provide-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:center;position:relative;z-index:2}
+.provide-list{display:flex;flex-direction:column;gap:14px}
+.p-item{
+  display:flex;gap:16px;align-items:center;
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:18px 22px;
+  transition:transform .3s,background .3s,border-color .3s;
+}
+.p-item:hover{transform:translateX(10px);background:rgba(255,255,255,.11);border-color:var(--amber)}
+.p-chev{
+  flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--amber);color:var(--navy);font-weight:900;
+}
+.p-chev svg{width:18px;height:18px}
+.p-item span{font-size:1.03rem;font-weight:700;color:#fff}
+.provide-panel{
+  background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.14);
+  border-radius:26px;padding:34px;backdrop-filter:blur(6px);
+}
+.provide-panel .big-ic{
+  width:70px;height:70px;border-radius:20px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--amber),var(--amber-2));color:var(--navy);
+  margin-bottom:20px;box-shadow:0 14px 30px rgba(240,165,0,.35);
+}
+.provide-panel .big-ic svg{width:36px;height:36px}
+.provide-panel h3{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:900;margin-bottom:10px;letter-spacing:-.02em}
+.provide-panel p{color:#B9C6DE;font-size:.98rem;margin-bottom:22px}
+.tick-row{display:flex;flex-wrap:wrap;gap:9px}
+.tick{
+  display:inline-flex;align-items:center;gap:7px;font-size:.83rem;font-weight:700;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  padding:8px 14px;border-radius:999px;color:#E6EDF9;
+}
+.tick svg{width:14px;height:14px;color:var(--amber-2)}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{padding:88px 0;background:var(--white)}
+.contact-shell{
+  position:relative;overflow:hidden;border-radius:30px;
+  background:linear-gradient(135deg,var(--navy) 0%,#16305C 60%,#1B3563 100%);
+  padding:clamp(34px,5vw,60px);color:#fff;
+  box-shadow:var(--shadow-lg);
+}
+.contact-shell::after{
+  content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,165,0,.32),transparent 68%);
+  top:-160px;right:-120px;pointer-events:none;
+}
+.contact-shell .circuit{opacity:.32;bottom:-20px;left:-30px;width:min(400px,50vw)}
+.contact-inner{position:relative;z-index:2}
+.contact-head{text-align:center;max-width:720px;margin:0 auto 40px}
+.contact-head h2{
+  font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
+  font-size:clamp(1.9rem,5vw,3.3rem);line-height:1.02;color:#fff;margin:.5rem 0 12px;
+}
+.contact-head h2 em{font-style:normal;color:var(--amber)}
+.contact-head p{color:#B9C6DE;font-size:1.02rem}
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.c-card{
+  background:#fff;border-radius:22px;padding:28px;color:var(--navy);
+  position:relative;transition:transform .3s,box-shadow .3s;
+}
+.c-card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.c-card .c-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.c-card .c-ic{
+  width:50px;height:50px;border-radius:15px;display:grid;place-items:center;
+  background:var(--amber-soft);color:var(--amber);flex:none;
+}
+.c-card .c-ic svg{width:25px;height:25px}
+.c-card .c-lab{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.c-card .c-name{font-size:1.12rem;font-weight:900;color:var(--navy)}
+.c-num{
+  font-family:'Anton',sans-serif;font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:.5px;
+  color:var(--navy);display:block;margin-bottom:18px;word-spacing:2px;
+}
+.c-actions{display:flex;flex-wrap:wrap;gap:10px}
+.c-actions .btn{--bh:46px;padding:0 18px;font-size:.88rem;flex:1;min-width:130px}
+.copy-btn.copied{background:#16A34A;color:#fff;border-color:#16A34A}
+.contact-note{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;
+  margin-top:34px;padding-top:28px;border-top:1.5px dashed rgba(255,255,255,.22);
+  text-align:center;
+}
+.contact-note .cta-line{
+  font-style:italic;font-weight:800;font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--amber);
+}
+.contact-note .avail{font-size:.86rem;color:#B9C6DE}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--navy-2);color:#9FB0CC;padding:56px 0 26px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:38px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer .brand-name{color:#fff}
+.footer .brand-tag{color:#7E90B0}
+.f-about{font-size:.93rem;margin-top:16px;max-width:400px;color:#9FB0CC}
+.f-quote{font-style:italic;font-weight:700;color:var(--amber);margin-top:14px;font-size:.95rem}
+.f-col h4{color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:16px}
+.f-col a,.f-col span{display:block;font-size:.93rem;padding:6px 0;color:#9FB0CC;transition:color .2s,transform .2s}
+.f-col a:hover{color:var(--amber);transform:translateX(5px)}
+.f-bottom{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:22px;font-size:.85rem;color:#7E90B0}
+.f-bottom a:hover{color:var(--amber)}
+
+/* ============================================================
+   FLOATING WHATSAPP
+   ============================================================ */
+.fab{
+  position:fixed;right:20px;bottom:20px;z-index:90;
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:#25D366;color:#fff;box-shadow:0 14px 32px rgba(37,211,102,.42);
+  transition:transform .3s,box-shadow .3s;
+}
+.fab:hover{transform:scale(1.09) translateY(-3px);box-shadow:0 18px 40px rgba(37,211,102,.55)}
+.fab svg{width:30px;height:30px}
+.fab::after{
+  content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;
+  animation:ring 2.2s ease-out infinite;
+}
+@keyframes ring{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.7);opacity:0}}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.8,.3,1),transform .7s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}
+.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}
+.reveal[data-d="4"]{transition-delay:.32s}
+.reveal[data-d="5"]{transition-delay:.40s}
+.reveal[data-d="6"]{transition-delay:.48s}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1080px){
+  .nav a{padding:9px 11px;font-size:.88rem}
+  .header-cta .btn.hide-md{display:none}
+}
+@media (max-width:940px){
+  :root{--header-h:70px}
+  .hero-grid{grid-template-columns:1fr;gap:46px}
+  .visual{order:-1}
+  .laptop{max-width:470px;transform:none;animation:float 6s ease-in-out infinite}
+  .visual:hover .laptop{transform:translateY(-6px)}
+  .provide-grid{grid-template-columns:1fr;gap:34px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f-grid > :first-child{grid-column:1/-1}
+
+  /* mobile nav */
+  .burger{display:flex}
+  .nav{
+    position:fixed;top:var(--header-h);left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:2px;
+    background:#fff;border-bottom:1.5px solid var(--line);
+    padding:14px 18px 20px;
+    box-shadow:0 20px 40px rgba(18,38,75,.14);
+    transform:translateY(-14px);opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .3s,opacity .3s,visibility .3s;
+    max-height:calc(100vh - var(--header-h));overflow:auto;
+  }
+  .header.open .nav{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  .nav a{padding:14px 12px;border-radius:12px;font-size:1rem}
+  .nav a::after{display:none}
+  .nav a:hover,.nav a.active{background:var(--amber-soft);color:var(--navy)}
+  .header-cta .btn.hide-sm{display:none}
+}
+@media (max-width:640px){
+  .hero{padding-top:calc(var(--header-h) + 34px);padding-bottom:52px}
+  .visual{display:none}
+  .domains,.services,.provide,.contact{padding:60px 0}
+  .grid-domains{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px}
+  .d-card{padding:18px 15px}
+  .d-ic{width:44px;height:44px;border-radius:13px;margin-bottom:12px}
+  .d-ic svg{width:22px;height:22px}
+  .d-num{display:none}
+  .grid-services{grid-template-columns:1fr}
+  .s-card{padding:18px}
+  .hero-actions .btn{width:100%}
+  .hero-meta{gap:16px}
+  .hero-meta .n{font-size:1.3rem}
+  .badge-float.b1{top:-16px;left:-6px;padding:9px 12px;font-size:.76rem}
+  .badge-float.b2{bottom:24px;right:-6px;padding:9px 12px;font-size:.76rem}
+  .badge-float .ic{width:28px;height:28px}
+  .provide-panel{padding:24px}
+  .f-grid{grid-template-columns:1fr}
+  .c-actions .btn{width:100%;flex:none}
+  .fab{width:52px;height:52px;right:14px;bottom:14px}
+  .fab svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ========================= HEADER ========================= -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="#home" class="brand" aria-label="BTech Projectwala home">
+      <svg class="logo" viewBox="0 0 44 48" fill="none" aria-hidden="true">
+        <path d="M22 2.6 40.4 13v22L22 45.4 3.6 35V13Z" fill="#12264B"/>
+        <path d="M22 6.4 37.1 15v18L22 41.6 6.9 33V15Z" stroke="#F0A500" stroke-width="2.2"/>
+        <path d="M17.4 18.6 13 24l4.4 5.4M26.6 18.6 31 24l-4.4 5.4M24.4 17.4 19.6 30.6" stroke="#F0A500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">BTech <em>Projectwala</em></span>
+        <span class="brand-tag">Your Project Partner</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home">Home</a>
+      <a href="#domains">Domains</a>
+      <a href="#services">Services</a>
+      <a href="#provide">What We Provide</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-cta">
+      <a href="tel:+917263962545" class="btn btn-outline hide-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        Call Now
+      </a>
+      <a href="https://wa.me/917263962545?text=Hi%20BTech%20Projectwala%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-primary hide-md">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 0 1 6.6 12.9l-.2.3.8 2.9-3-.8-.3.2A8.2 8.2 0 1 1 12 3.8"/></svg>
+        WhatsApp
+      </a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ========================= HERO ========================= -->
+<section class="hero" id="home">
+  <!-- circuit decorations -->
+  <svg class="circuit top-right" viewBox="0 0 460 300" fill="none" aria-hidden="true">
+    <path d="M0 40h130l45-45h120" stroke="#12264B" stroke-width="2.4"/>
+    <path d="M40 120h90l50 50h180" stroke="#F0A500" stroke-width="2.4"/>
+    <path d="M0 200h70l60 60h240" stroke="#12264B" stroke-width="2.4" stroke-dasharray="8 9"/>
+    <path d="M180 0v50l40 40v70" stroke="#F0A500" stroke-width="2.4"/>
+    <circle cx="295" cy="-5" r="6" fill="#fff" stroke="#12264B" stroke-width="2.4"/>
+    <circle cx="360" cy="170" r="6" fill="#fff" stroke="#F0A500" stroke-width="2.4"/>
+    <circle cx="130" cy="40" r="5" fill="#F0A500"/>
+    <circle cx="370" cy="260" r="5" fill="#12264B"/>
+    <circle cx="220" cy="90" r="5" fill="#F0A500"/>
+  </svg>
+  <svg class="circuit bottom-left" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+    <path d="M0 60h110l50 50h260" stroke="#F0A500" stroke-width="2.4"/>
+    <path d="M0 150h70l55-55" stroke="#12264B" stroke-width="2.4"/>
+    <path d="M0 220h160l45-45h215" stroke="#12264B" stroke-width="2.4" stroke-dasharray="8 9"/>
+    <circle cx="160" cy="110" r="6" fill="#fff" stroke="#F0A500" stroke-width="2.4"/>
+    <circle cx="205" cy="175" r="5" fill="#12264B"/>
+    <circle cx="110" cy="60" r="5" fill="#F0A500"/>
+  </svg>
+
+  <div class="container">
+    <div class="hero-grid">
+      <!-- text -->
+      <div class="hero-copy">
+        <p class="tagline reveal"><span class="dot"></span>Your Idea. Our Code. Built Together.</p>
+
+        <h1 class="display reveal" data-d="1">
+          Software Project<br />
+          <span class="line2">Development</span>
+        </h1>
+
+        <div class="divider-code reveal" data-d="2" aria-hidden="true">
+          <span class="rule"></span>
+          <span class="code-tag">&lt;/&gt;</span>
+          <span class="rule"></span>
+        </div>
+
+        <div class="chips reveal" data-d="2">
+          <span class="chip">Mini Projects</span>
+          <span class="chip">Final Year Projects</span>
+          <span class="chip">Custom Software Solutions</span>
+          <span class="chip">All Domains</span>
+        </div>
+
+        <p class="hero-audience reveal" data-d="3">
+          For <strong>students and individuals</strong> across all fields and education levels.
+        </p>
+
+        <div class="hero-actions reveal" data-d="4">
+          <a href="https://wa.me/917263962545?text=Hi%20BTech%20Projectwala%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 0 1 6.6 12.9l-.2.3.8 2.9-3-.8-.3.2A8.2 8.2 0 1 1 12 3.8"/></svg>
+            Discuss on WhatsApp
+          </a>
+          <a href="tel:+917263962545" class="btn btn-navy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            +91 72639 62545
+          </a>
+        </div>
+
+        <div class="hero-meta reveal" data-d="5">
+          <div><span class="n">10+</span><span class="l">Domains</span></div>
+          <div><span class="n">100%</span><span class="l">Source Code</span></div>
+          <div><span class="n">End-to-End</span><span class="l">Support</span></div>
+        </div>
+      </div>
+
+      <!-- laptop mockup -->
+      <div class="visual reveal" data-d="2">
+        <div class="laptop">
+          <div class="screen">
+            <div class="screen-bar">
+              <i></i><i></i><i></i>
+              <span>project.js — BTech Projectwala</span>
+            </div>
+            <div class="code" aria-hidden="true">
+              <div class="ln"><b>1</b><span><span class="k">const</span> <span class="v">project</span> <span class="p">=</span> <span class="k">await</span> <span class="f">build</span>({</span></div>
+              <div class="ln"><b>2</b><span>&nbsp;&nbsp;idea<span class="p">:</span> <span class="s">"your final year project"</span>,</span></div>
+              <div class="ln"><b>3</b><span>&nbsp;&nbsp;stack<span class="p">:</span> [<span class="s">"React"</span>, <span class="s">"Node"</span>, <span class="s">"MySQL"</span>],</span></div>
+              <div class="ln"><b>4</b><span>&nbsp;&nbsp;domain<span class="p">:</span> <span class="s">"all domains"</span>,</span></div>
+              <div class="ln"><b>5</b><span>&nbsp;&nbsp;support<span class="p">:</span> <span class="t">true</span>,</span></div>
+              <div class="ln"><b>6</b><span>});</span></div>
+              <div class="ln"><b>7</b><span>&nbsp;</span></div>
+              <div class="ln"><b>8</b><span><span class="c">// source code + setup + walkthrough</span></span></div>
+              <div class="ln"><b>9</b><span><span class="v">project</span>.<span class="f">deliver</span>();<span class="caret"></span></span></div>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+
+          <div class="badge-float b1">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+            </span>
+            Source Code
+          </div>
+          <div class="badge-float b2">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            Tested &amp; Debugged
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= DOMAINS ========================= -->
+<section class="domains" id="domains">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Software Domains</span>
+      <h2 class="display sec-title">Every Domain. One Partner.</h2>
+      <p class="sec-sub">We build projects across all major software domains — whatever your syllabus, idea or requirement, we've got it covered.</p>
+    </div>
+
+    <div class="grid-domains">
+      <article class="d-card reveal" data-d="1">
+        <span class="d-num">01</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20M8 22h8M12 18v4"/><path d="M9 13l-2 2 2 2M15 13l2 2-2 2"/></svg></div>
+        <h3>Web Development</h3>
+        <p>Responsive websites &amp; web apps</p>
+      </article>
+
+      <article class="d-card reveal" data-d="2">
+        <span class="d-num">02</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Android &amp; Software Applications</h3>
+        <p>Mobile &amp; desktop apps</p>
+      </article>
+
+      <article class="d-card reveal" data-d="3">
+        <span class="d-num">03</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
+        <h3>AI &amp; Machine Learning</h3>
+        <p>Models, prediction &amp; chatbots</p>
+      </article>
+
+      <article class="d-card reveal" data-d="4">
+        <span class="d-num">04</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></div>
+        <h3>Data Science &amp; Analytics</h3>
+        <p>Dashboards, reports &amp; insights</p>
+      </article>
+
+      <article class="d-card reveal" data-d="5">
+        <span class="d-num">05</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v6c0 5-3.4 9.3-8 10.5-4.6-1.2-8-5.5-8-10.5v-6Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Cyber Security</h3>
+        <p>Encryption, audits &amp; tools</p>
+      </article>
+
+      <article class="d-card reveal" data-d="6">
+        <span class="d-num">06</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5 4.2 4.2 0 0 1 17.5 18Z"/><path d="M12 12v4M10 14h4"/></svg></div>
+        <h3>Cloud Computing &amp; DevOps</h3>
+        <p>Deployment &amp; CI/CD pipelines</p>
+      </article>
+
+      <article class="d-card reveal" data-d="1">
+        <span class="d-num">07</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <h3>IoT &amp; Embedded Software</h3>
+        <p>Sensors, Arduino &amp; Raspberry Pi</p>
+      </article>
+
+      <article class="d-card reveal" data-d="2">
+        <span class="d-num">08</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+        <h3>Java &amp; Python Projects</h3>
+        <p>Core, advanced &amp; academic</p>
+      </article>
+
+      <article class="d-card reveal" data-d="3">
+        <span class="d-num">09</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-13"/><path d="M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></svg></div>
+        <h3>Database &amp; ERP Systems</h3>
+        <p>SQL, inventory &amp; management</p>
+      </article>
+
+      <article class="d-card reveal" data-d="4">
+        <span class="d-num">10</span>
+        <div class="d-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></div>
+        <h3>Automation &amp; Utility Software</h3>
+        <p>Scripts, bots &amp; tools</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= SERVICES ========================= -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2 class="display sec-title">From Idea to Handover</h2>
+      <p class="sec-sub">A complete project lifecycle — we handle planning, building, testing and explaining it to you, end to end.</p>
+    </div>
+
+    <div class="grid-services">
+      <article class="s-card reveal" data-d="1">
+        <span class="s-num">1</span>
+        <div><h3>Project idea discussion and scope planning</h3><p>We understand your requirement and define exactly what will be built.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="2">
+        <span class="s-num">2</span>
+        <div><h3>Technology selection</h3><p>The right stack for your domain, syllabus and complexity level.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="3">
+        <span class="s-num">3</span>
+        <div><h3>Software development and customization</h3><p>Built from scratch or tailored to your existing idea and requirements.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="1">
+        <span class="s-num">4</span>
+        <div><h3>Frontend and backend development</h3><p>Clean UI plus a solid, secure and scalable server side.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="2">
+        <span class="s-num">5</span>
+        <div><h3>Database and API integration</h3><p>Structured storage and smooth third-party / service integrations.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="3">
+        <span class="s-num">6</span>
+        <div><h3>Debugging and testing</h3><p>Bug-free delivery after thorough functional and edge-case testing.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="1">
+        <span class="s-num">7</span>
+        <div><h3>Installation and deployment support</h3><p>We help you run it on your machine, lab or hosting — step by step.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="2">
+        <span class="s-num">8</span>
+        <div><h3>Source code handover</h3><p>Full, documented source code — it's yours, no strings attached.</p></div>
+      </article>
+      <article class="s-card reveal" data-d="3">
+        <span class="s-num">9</span>
+        <div><h3>Technical explanation and project walkthrough</h3><p>We explain every module so you can present and defend it confidently.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= WHAT WE PROVIDE ========================= -->
+<section class="provide" id="provide">
+  <svg class="circuit p-top" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+    <path d="M0 40h120l45-45h255" stroke="#F0A500" stroke-width="2.4"/>
+    <path d="M0 130h80l55 55h285" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="8 9"/>
+    <circle cx="165" cy="40" r="6" fill="none" stroke="#F0A500" stroke-width="2.4"/>
+    <circle cx="135" cy="185" r="5" fill="#FFFFFF"/>
+    <circle cx="330" cy="95" r="5" fill="#F0A500"/>
+  </svg>
+
+  <div class="container">
+    <div class="provide-grid">
+      <div class="sec-head on-dark reveal">
+        <span class="eyebrow on-dark">What We Provide</span>
+        <h2 class="display sec-title">Everything You Need to Submit &amp; Succeed</h2>
+        <p class="sec-sub">Not just code — the complete package that gets your project running and helps you explain it.</p>
+
+        <div class="provide-panel" style="margin-top:26px">
+          <div class="big-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg>
+          </div>
+          <h3>Discuss Your Project Today.</h3>
+          <p>Tell us your idea, deadline and domain — we'll come back with a plan, timeline and price.</p>
+          <div class="tick-row">
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mini Projects</span>
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Final Year Projects</span>
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Custom Solutions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="provide-list">
+        <div class="p-item reveal" data-d="1">
+          <span class="p-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span>Custom software project development</span>
+        </div>
+        <div class="p-item reveal" data-d="2">
+          <span class="p-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span>Source code</span>
+        </div>
+        <div class="p-item reveal" data-d="3">
+          <span class="p-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span>Setup and run support</span>
+        </div>
+        <div class="p-item reveal" data-d="4">
+          <span class="p-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span>Testing and debugging</span>
+        </div>
+        <div class="p-item reveal" data-d="5">
+          <span class="p-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          <span>Technical walkthrough</span>
+        </div>
+
+        <div class="reveal" data-d="6" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px">
+          <a href="https://wa.me/917249099856?text=Hi%20BTech%20Projectwala%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 0 1 6.6 12.9l-.2.3.8 2.9-3-.8-.3.2A8.2 8.2 0 1 1 12 3.8"/></svg>
+            Start the Conversation
+          </a>
+          <a href="tel:+917249099856" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Call +91 72490 99856
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CONTACT ========================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-shell reveal">
+      <svg class="circuit" viewBox="0 0 400 240" fill="none" aria-hidden="true">
+        <path d="M0 50h110l45 45h245" stroke="#F0A500" stroke-width="2.4"/>
+        <path d="M0 140h70l55 55h275" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="8 9"/>
+        <circle cx="155" cy="95" r="6" fill="none" stroke="#F0A500" stroke-width="2.4"/>
+        <circle cx="125" cy="195" r="5" fill="#FFFFFF"/>
+      </svg>
+
+      <div class="contact-inner">
+        <div class="contact-head">
+          <span class="eyebrow on-dark" style="justify-content:center">Call / WhatsApp</span>
+          <h2>Discuss Your Project <em>Today.</em></h2>
+          <p>Quick reply on WhatsApp · Students &amp; individuals welcome · All domains supported</p>
+        </div>
+
+        <div class="contact-cards">
+          <!-- number 1 -->
+          <div class="c-card">
+            <div class="c-top">
+              <span class="c-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+              </span>
+              <div>
+                <div class="c-lab">Call / WhatsApp</div>
+                <div class="c-name">Primary Number</div>
+              </div>
+            </div>
+            <span class="c-num">+91 72639 62545</span>
+            <div class="c-actions">
+              <a href="tel:+917263962545" class="btn btn-navy">Call Now</a>
+              <a href="https://wa.me/917263962545?text=Hi%20BTech%20Projectwala%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+              <button class="btn btn-outline copy-btn" data-copy="+917263962545">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- number 2 -->
+          <div class="c-card">
+            <div class="c-top">
+              <span class="c-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+              </span>
+              <div>
+                <div class="c-lab">Call / WhatsApp</div>
+                <div class="c-name">Alternate Number</div>
+              </div>
+            </div>
+            <span class="c-num">+91 72490 99856</span>
+            <div class="c-actions">
+              <a href="tel:+917249099856" class="btn btn-navy">Call Now</a>
+              <a href="https://wa.me/917249099856?text=Hi%20BTech%20Projectwala%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+              <button class="btn btn-outline copy-btn" data-copy="+917249099856">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-note">
+          <span class="cta-line">Your Idea. Our Code. Built Together.</span>
+          <span class="avail">· Mini Projects · Final Year Projects · Custom Software Solutions · All Domains</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a href="#home" class="brand">
+          <svg class="logo" viewBox="0 0 44 48" fill="none" aria-hidden="true">
+            <path d="M22 2.6 40.4 13v22L22 45.4 3.6 35V13Z" fill="#1B3563"/>
+            <path d="M22 6.4 37.1 15v18L22 41.6 6.9 33V15Z" stroke="#F0A500" stroke-width="2.2"/>
+            <path d="M17.4 18.6 13 24l4.4 5.4M26.6 18.6 31 24l-4.4 5.4M24.4 17.4 19.6 30.6" stroke="#F0A500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">BTech <em>Projectwala</em></span>
+            <span class="brand-tag">Your Project Partner</span>
+          </span>
+        </a>
+        <p class="f-about">Software project development for students and individuals across all fields and education levels — mini projects, final year projects and custom software solutions in all domains.</p>
+        <p class="f-quote">"Your Idea. Our Code. Built Together."</p>
+      </div>
+
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="#home">Home</a>
+        <a href="#domains">Software Domains</a>
+        <a href="#services">Services</a>
+        <a href="#provide">What We Provide</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="f-col">
+        <h4>Get in Touch</h4>
+        <a href="tel:+917263962545">+91 72639 62545</a>
+        <a href="tel:+917249099856">+91 72490 99856</a>
+        <a href="https://wa.me/917263962545" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a href="https://wa.me/917249099856" target="_blank" rel="noopener">WhatsApp (Alt)</a>
+        <span>Call / WhatsApp · All days</span>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> BTech Projectwala — Your Project Partner. All rights reserved.</span>
+      <span>Mini Projects · Final Year Projects · Custom Software Solutions</span>
+    </div>
+  </div>
+</footer>
+
+<!-- floating whatsapp -->
+<a class="fab" href="https://wa.me/917263962545?text=Hi%20BTech%20Projectwala%2C%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 0 1 6.6 12.9l-.2.3.8 2.9-3-.8-.3.2A8.2 8.2 0 1 1 12 3.8"/></svg>
+</a>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Header shadow on scroll ---------- */
+  var header = document.getElementById("header");
+  var onScroll = function () {
+    header.classList.toggle("scrolled", window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("nav");
+  var closeMenu = function () {
+    header.classList.remove("open");
+    burger.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  };
+  burger.addEventListener("click", function () {
+    var open = header.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") closeMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 940) closeMenu();
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- Active nav link ---------- */
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var id = "#" + en.target.id;
+          links.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === id);
+          });
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- Copy phone numbers ---------- */
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = btn.getAttribute("data-copy");
+      var label = btn.querySelector("span");
+      var done = function () {
+        btn.classList.add("copied");
+        if (label) label.textContent = "Copied!";
+        setTimeout(function () {
+          btn.classList.remove("copied");
+          if (label) label.textContent = "Copy";
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = val;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ---------- Footer year ---------- */
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
